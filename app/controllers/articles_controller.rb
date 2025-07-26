@@ -1,7 +1,7 @@
 class ArticlesController < ApplicationController
 
   def index
-    @articles = Article.all
+    @articles = Article.order(:id)
   end
 
   def new
@@ -15,6 +15,17 @@ class ArticlesController < ApplicationController
   def create
     @article = Article.new(permitted_params)
     if @article.save
+      redirect_to article_path(@article)
+    end
+  end
+
+  def edit
+    @article = Article.find_by(id: params[:id])
+  end
+
+  def update
+    @article = Article.find_by(id: params[:id])
+    if @article.update(permitted_params)
       redirect_to article_path(@article)
     end
   end
