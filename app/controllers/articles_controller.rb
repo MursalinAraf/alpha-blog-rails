@@ -14,6 +14,7 @@ class ArticlesController < ApplicationController
 
   def create
     @article = Article.new(permitted_params)
+    @article.user = User.first
     if @article.save
       redirect_to article_path(@article)
     end
